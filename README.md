@@ -2,8 +2,8 @@
 
 A modern, responsive, drag-and-drop **WordPress + Elementor** portfolio for **Team Teampura** from **Opol Community College (BSIT)**, showcasing our collective projects—highlighted by our live logistics platform [**Dennis Trucking Services (dts-logistics.tech)**](https://dts-logistics.tech)—and dedicated individual portfolios for each member.
 
-> 🌐 **Live Deployed Sites (Hostinger VPS):**
-> - **Live WordPress Portfolio (Team Home):** [**https://dts-logistics.tech/portfolio/**](https://dts-logistics.tech/portfolio/)
+> 🌐 **Live Deployed Sites (Render Cloud):**
+> - **Live WordPress Portfolio (Team Home):** [**https://teampura-portfolio.onrender.com/**](https://teampura-portfolio.onrender.com/)
 > - **Featured Production System (Dennis Trucking Services):** [**https://dts-logistics.tech**](https://dts-logistics.tech)
 
 ---
@@ -12,10 +12,10 @@ A modern, responsive, drag-and-drop **WordPress + Elementor** portfolio for **Te
 
 | Member | Role | Live Portfolio Page |
 | :--- | :--- | :--- |
-| **Justin Maurin** | Lead Programmer & Software Developer | [**`https://dts-logistics.tech/portfolio/justin-maurin/`**](https://dts-logistics.tech/portfolio/justin-maurin/) |
-| **Mike Iris Ebojo** | Project Manager & Team Coordinator | [**`https://dts-logistics.tech/portfolio/mike-iris-ebojo/`**](https://dts-logistics.tech/portfolio/mike-iris-ebojo/) |
-| **Christian Angelo Enerio** | System Analyst & Process Designer | [**`https://dts-logistics.tech/portfolio/christian-angelo-enerio/`**](https://dts-logistics.tech/portfolio/christian-angelo-enerio/) |
-| **Rhea Mae Marandang** | Technical Writer & Documentation Specialist | [**`https://dts-logistics.tech/portfolio/rhea-mae-marandang/`**](https://dts-logistics.tech/portfolio/rhea-mae-marandang/) |
+| **Justin Maurin** | Lead Programmer & Software Developer | [**`https://teampura-portfolio.onrender.com/justin-maurin/`**](https://teampura-portfolio.onrender.com/justin-maurin/) |
+| **Mike Iris Ebojo** | Project Manager & Team Coordinator | [**`https://teampura-portfolio.onrender.com/mike-iris-ebojo/`**](https://teampura-portfolio.onrender.com/mike-iris-ebojo/) |
+| **Christian Angelo Enerio** | System Analyst & Process Designer | [**`https://teampura-portfolio.onrender.com/christian-angelo-enerio/`**](https://teampura-portfolio.onrender.com/christian-angelo-enerio/) |
+| **Rhea Mae Marandang** | Technical Writer & Documentation Specialist | [**`https://teampura-portfolio.onrender.com/rhea-mae-marandang/`**](https://teampura-portfolio.onrender.com/rhea-mae-marandang/) |
 
 ---
 
