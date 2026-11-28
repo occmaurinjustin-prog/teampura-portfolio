@@ -57,25 +57,41 @@ else
     echo "🌐 Using External MySQL Database at ${DB_HOST_VAL}..."
 fi
 
-# 3. Determine Target Public URL for WordPress & Elementor Serialized Data Replacement
+# 3. Clear Stale Elementor HTML Element Cache from Hostinger Snapshot
+echo "🧹 Clearing stale Elementor element cache (_elementor_element_cache)..."
+mysql -h "${DB_HOST_VAL}" -u "${DB_USER_VAL}" ${DB_PASS_VAL:+-p"$DB_PASS_VAL"} "${DB_NAME_VAL}" -e "DELETE FROM wp_postmeta WHERE meta_key = '_elementor_element_cache';" || true
+
+# 4. Determine Target Public URL for WordPress & Elementor Serialized/JSON Data Replacement
 TARGET_URL="${PUBLIC_SITE_URL:-${RENDER_EXTERNAL_URL:-}}"
 if [ -n "$TARGET_URL" ]; then
     # Strip trailing slash
     TARGET_URL="${TARGET_URL%/}"
+    # JSON-escaped version (e.g. https:\/\/teampura-portfolio.onrender.com) for Elementor _elementor_data JSON
+    TARGET_URL_ESCAPED="${TARGET_URL//\//\\/}"
     echo "🔄 Replacing hardcoded Hostinger URLs with: ${TARGET_URL}"
 
-    # Replace old Hostinger URLs across all tables (including Elementor serialized JSON meta)
+    # Replace normal URLs across all tables
     wp search-replace 'https://dts-logistics.tech/portfolio' "${TARGET_URL}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
     wp search-replace 'http://dts-logistics.tech/portfolio' "${TARGET_URL}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
     wp search-replace 'http://professional-portfolio.test' "${TARGET_URL}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
     wp search-replace 'http://localhost/PROFESSIONAL-PORTFOLIO' "${TARGET_URL}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
 
+    # Replace JSON-escaped Elementor URLs (https:\/\/dts-logistics.tech\/portfolio)
+    wp search-replace 'https:\/\/dts-logistics.tech\/portfolio' "${TARGET_URL_ESCAPED}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
+    wp search-replace 'http:\/\/dts-logistics.tech\/portfolio' "${TARGET_URL_ESCAPED}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
+    wp search-replace 'http:\/\/professional-portfolio.test' "${TARGET_URL_ESCAPED}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
+    wp search-replace 'http:\/\/localhost\/PROFESSIONAL-PORTFOLIO' "${TARGET_URL_ESCAPED}" --all-tables --precise --report-changed-only --allow-root --path=/var/www/html || true
+
+    # Run native Elementor replace_urls command
+    wp elementor replace_urls 'https://dts-logistics.tech/portfolio' "${TARGET_URL}" --allow-root --path=/var/www/html 2>/dev/null || true
+
     wp option update home "${TARGET_URL}" --allow-root --path=/var/www/html || true
     wp option update siteurl "${TARGET_URL}" --allow-root --path=/var/www/html || true
 fi
 
-# 4. Flush Elementor CSS & WordPress Rewrite Rules so styles and permalinks work immediately
+# 5. Flush Elementor CSS & WordPress Rewrite Rules so styles and permalinks work immediately
 echo "🎨 Regenerating Elementor CSS & flushing permalinks..."
+wp option update permalink_structure '/%postname%/' --allow-root --path=/var/www/html 2>/dev/null || true
 wp elementor flush_css --allow-root --path=/var/www/html 2>/dev/null || true
 wp rewrite flush --hard --allow-root --path=/var/www/html 2>/dev/null || true
 

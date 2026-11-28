@@ -59,6 +59,47 @@ function teampura_enqueue_industry_assets() {
 add_action('wp_enqueue_scripts', 'teampura_enqueue_industry_assets', 999);
 add_action('elementor/preview/enqueue_styles', 'teampura_enqueue_industry_assets', 999);
 
+// Dynamically rewrite any legacy Hostinger / local portfolio URLs in rendered content & menus to current home_url()
+function teampura_rewrite_legacy_portfolio_urls($html) {
+    if (!is_string($html) || $html === '') {
+        return $html;
+    }
+    $current_home = untrailingslashit(home_url());
+    $legacy_bases = [
+        'https://dts-logistics.tech/portfolio',
+        'http://dts-logistics.tech/portfolio',
+        'https:\/\/dts-logistics.tech\/portfolio',
+        'http:\/\/dts-logistics.tech\/portfolio',
+        'http://professional-portfolio.test',
+        'http://localhost/PROFESSIONAL-PORTFOLIO',
+    ];
+    $replacements = [
+        $current_home,
+        $current_home,
+        str_replace('/', '\/', $current_home),
+        str_replace('/', '\/', $current_home),
+        $current_home,
+        $current_home,
+    ];
+    return str_replace($legacy_bases, $replacements, $html);
+}
+add_filter('the_content', 'teampura_rewrite_legacy_portfolio_urls', 999);
+add_filter('elementor/frontend/the_content', 'teampura_rewrite_legacy_portfolio_urls', 999);
+add_filter('wp_nav_menu', 'teampura_rewrite_legacy_portfolio_urls', 999);
+
+// Ensure pretty permalinks (/%postname%/) work out-of-the-box and flush Elementor element cache once per host change
+add_action('init', function () {
+    $current_home = untrailingslashit(home_url());
+    $active_host_flag = get_option('teampura_active_host_url');
+    if ($active_host_flag !== $current_home) {
+        global $wpdb;
+        $wpdb->query("DELETE FROM {$wpdb->postmeta} WHERE meta_key = '_elementor_element_cache'");
+        update_option('permalink_structure', '/%postname%/');
+        flush_rewrite_rules(false);
+        update_option('teampura_active_host_url', $current_home);
+    }
+}, 5);
+
 // Ensure mobile_menu uses the same menu as primary so Sample Page never appears in mobile fallback
 add_filter('theme_mod_nav_menu_locations', function ($locations) {
     if (is_array($locations) && !empty($locations['primary']) && empty($locations['mobile_menu'])) {
