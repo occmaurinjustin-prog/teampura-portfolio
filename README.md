@@ -43,3 +43,31 @@ A modern, responsive, drag-and-drop **WordPress + Elementor** portfolio for **Te
 5. **Open in Browser**:
    - Visit `http://professional-portfolio.test/` (Laragon auto-virtualhost) or `http://localhost/PROFESSIONAL-PORTFOLIO/`.
    - If migrating to a different local URL, go to **Elementor -> Tools -> Replace URL** or update `siteurl` and `home` in `wp_options`.
+
+---
+
+## ☁️ 100% Free Render Deployment (Self-Contained Docker + Embedded MariaDB)
+
+This repository includes a self-contained **Docker + Embedded Low-Memory MariaDB + WP-CLI** architecture designed specifically for **Render Free Tier (512MB RAM)**:
+
+- **[`Dockerfile`](Dockerfile)**: Packages PHP 8.2, Apache (`mod_rewrite`), WP-CLI, and an ultra-low-memory MariaDB instance (`~55MB RAM`).
+- **[`docker-entrypoint.sh`](docker-entrypoint.sh)**: Automatically boots MariaDB, imports [`database/professional-portfolio.sql`](database/professional-portfolio.sql), runs `wp search-replace` to rewrite old Hostinger URLs (`https://dts-logistics.tech/portfolio`) to your Render URL (`RENDER_EXTERNAL_URL`), and regenerates Elementor CSS cache (`wp elementor flush_css`).
+- **[`wp-config-render.php`](wp-config-render.php)**: Production WordPress configuration with automatic Reverse Proxy HTTPS detection (`HTTP_X_FORWARDED_PROTO`) to prevent SSL redirect loops on Render.
+- **[`healthz.php`](healthz.php)**: Lightweight healthcheck endpoint (`<1KB`) for Render health checks and UptimeRobot / Cron-Job.org keep-alive pings.
+- **[`render.yaml`](render.yaml)**: One-click Render Blueprint configuration.
+
+### How to Deploy to Render:
+1. Push the latest changes to GitHub:
+   ```bash
+   git add Dockerfile docker-entrypoint.sh wp-config-render.php healthz.php render.yaml .dockerignore README.md
+   git commit -m "feat: add self-contained Render Docker deployment with embedded MariaDB and auto Elementor URL migration"
+   git push origin main
+   ```
+2. Open [**Render Dashboard**](https://dashboard.render.com/) -> Click **+ New** -> **Web Service** (or **Blueprint**).
+3. Connect your GitHub repository: **`occmaurinjustin-prog/teampura-portfolio`**.
+4. Ensure the settings match:
+   - **Runtime**: `Docker`
+   - **Region**: `Oregon (US West)` (or `Singapore`)
+   - **Instance Type**: `Free`
+   - **Advanced -> Health Check Path**: `/healthz.php`
+5. Click **Deploy Web Service**. Render will build the container, import the SQL database, rewrite all Elementor links to your new `*.onrender.com` URL, and go live automatically!

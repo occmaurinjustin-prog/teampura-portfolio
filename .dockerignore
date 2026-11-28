@@ -1,0 +1,10 @@
+.git
+.gitignore
+PaxHeaders
+**/PaxHeaders
+.DS_Store
+Thumbs.db
+*.log
+wp-content/debug.log
+wp-content/uploads/elementor/css/*.css
+README.md

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: teampura-portfolio
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz.php
+    autoDeploy: true
+    envVars:
+      - key: DB_NAME
+        value: PROFESSIONAL-PORTFOLIO
+      - key: DB_USER
+        value: root
+      - key: DB_PASSWORD
+        value: ""
+      - key: DB_HOST
+        value: 127.0.0.1
