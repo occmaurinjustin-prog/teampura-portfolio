@@ -108,6 +108,25 @@ add_filter('theme_mod_nav_menu_locations', function ($locations) {
     return $locations;
 });
 
+// Make parent dropdown items ("Team Members" / "Switch Member") open the dropdown ONLY — never scroll down
+add_filter('wp_nav_menu_objects', function ($items) {
+    if (empty($items)) {
+        return $items;
+    }
+    $parent_ids = [];
+    foreach ($items as $item) {
+        if (!empty($item->menu_item_parent)) {
+            $parent_ids[(int) $item->menu_item_parent] = true;
+        }
+    }
+    foreach ($items as $item) {
+        if (isset($parent_ids[(int) $item->ID]) || in_array('menu-item-has-children', (array) $item->classes, true)) {
+            $item->url = 'javascript:void(0)';
+        }
+    }
+    return $items;
+}, 99);
+
 // Server-side personal navbar transformation on individual member pages
 add_filter('wp_nav_menu_objects', function ($items) {
     list($slug, $member_name) = teampura_current_member_info();
@@ -167,7 +186,7 @@ add_filter('wp_nav_menu_objects', function ($items) {
 
     $switch_item   = clone $top_items[2];
     $switch_item->title = 'Switch Member';
-    $switch_item->url   = '#member-switcher-section';
+    $switch_item->url   = 'javascript:void(0)';
 
     $projects_item = clone $top_items[3];
     $projects_item->title = 'Projects';
@@ -451,25 +470,38 @@ add_action('wp_footer', function () {
         }
 
         function initDropdownClick() {
-            const dropdownParents = document.querySelectorAll('#masthead .main-header-menu > li.menu-item-has-children');
+            const dropdownParents = document.querySelectorAll('#masthead li.menu-item-has-children, #ast-mobile-header li.menu-item-has-children');
             if (!dropdownParents.length) return;
 
             function closeAll(except) {
                 dropdownParents.forEach(function (li) {
                     if (li !== except) {
                         li.classList.remove('tp-dropdown-open', 'focus', 'ast-submenu-expanded');
+                        const a = li.querySelector(':scope > a.menu-link');
+                        if (a) a.setAttribute('aria-expanded', 'false');
                     }
                 });
             }
 
             dropdownParents.forEach(function (li) {
                 const trigger = li.querySelector(':scope > a.menu-link');
+                const innerArrow = li.querySelector(':scope > a.menu-link .dropdown-menu-toggle');
                 const arrowBtn = li.querySelector(':scope > .ast-menu-toggle');
                 const submenu = li.querySelector(':scope > .sub-menu');
+
+                // Prevent any anchor scrolling — clicking the button only toggles the dropdown
+                if (trigger) {
+                    trigger.setAttribute('href', 'javascript:void(0)');
+                    trigger.setAttribute('aria-haspopup', 'true');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
 
                 function toggle(e) {
                     e.preventDefault();
                     e.stopPropagation();
+                    if (typeof e.stopImmediatePropagation === 'function') {
+                        e.stopImmediatePropagation();
+                    }
                     const willOpen = !li.classList.contains('tp-dropdown-open');
                     closeAll(li);
                     li.classList.toggle('tp-dropdown-open', willOpen);
@@ -477,12 +509,13 @@ add_action('wp_footer', function () {
                 }
 
                 if (trigger) {
-                    trigger.setAttribute('aria-haspopup', 'true');
-                    trigger.setAttribute('aria-expanded', 'false');
-                    trigger.addEventListener('click', toggle);
+                    trigger.addEventListener('click', toggle, true);
+                }
+                if (innerArrow) {
+                    innerArrow.addEventListener('click', toggle, true);
                 }
                 if (arrowBtn) {
-                    arrowBtn.addEventListener('click', toggle);
+                    arrowBtn.addEventListener('click', toggle, true);
                 }
                 if (submenu) {
                     submenu.addEventListener('click', function (e) {
