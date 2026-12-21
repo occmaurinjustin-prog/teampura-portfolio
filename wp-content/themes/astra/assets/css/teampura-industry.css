@@ -2348,10 +2348,151 @@ details.tp-accordion p {
     }
 }
 
-/* Prevent horizontal scroll everywhere */
+/* 1. Sticky/Fixed Header Fix (stays pinned on scroll even with overflow-x) */
+#masthead.site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+}
+body.admin-bar #masthead.site-header {
+    top: 32px !important;
+}
+@media (max-width: 782px) {
+    body.admin-bar #masthead.site-header {
+        top: 46px !important;
+    }
+}
+#page,
+.site-content {
+    padding-top: 88px !important;
+}
+@media (max-width: 921px) {
+    #page,
+    .site-content {
+        padding-top: 82px !important;
+    }
+}
+
+/* Prevent horizontal scroll without breaking fixed/sticky elements */
 html, body {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     max-width: 100% !important;
+}
+
+/* Equal-height sleek Achievements & Credentials photo cards on member pages */
+#member-certs-grid > .e-con-inner {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+}
+#member-certs-grid > .e-con-inner > .e-con {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.22) !important;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+#member-certs-grid > .e-con-inner > .e-con:hover {
+    transform: translateY(-6px) !important;
+    border-color: #CBD5E1 !important;
+    box-shadow: 0 22px 42px -18px rgba(30, 58, 138, 0.28) !important;
+}
+.tp-cred-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-align: left;
+}
+.tp-cred-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0F172A;
+}
+.tp-cred-media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.45s ease !important;
+}
+#member-certs-grid > .e-con-inner > .e-con:hover .tp-cred-media img {
+    transform: scale(1.06) !important;
+}
+.tp-cred-year {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(6px);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.tp-cred-body {
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.tp-cred-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.tp-cred-meta-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #1E3A8A;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+.tp-cred-org {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1E3A8A;
+}
+.tp-cred-title {
+    color: #0F172A;
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+    line-height: 1.35;
+}
+.tp-cred-desc {
+    color: #64748B;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+@media (max-width: 1024px) {
+    #member-certs-grid > .e-con-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 600px) {
+    #member-certs-grid > .e-con-inner {
+        grid-template-columns: 1fr !important;
+    }
 }
 
 /* 6. Achievements & IoT Showcase Grid (Home Page) */
