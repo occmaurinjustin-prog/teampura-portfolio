@@ -2095,3 +2095,204 @@ details.tp-accordion p {
         padding: 0 !important;
     }
 }
+
+
+/* ==========================================================================
+   POLISH OVERRIDES: Clean Headings, Click-Only Dropdown & Responsive Fixes
+   ========================================================================== */
+
+/* 1. Hide redundant "// LABEL" pill tags above section headings */
+.section-pill-tag {
+    display: none !important;
+}
+.elementor-widget-text-editor:has(.section-pill-tag) {
+    display: none !important;
+}
+
+/* 2. Refined section spacing after removing redundant pills */
+#services-section h2.elementor-heading-title,
+#about-section h2.elementor-heading-title,
+#team-section h2.elementor-heading-title,
+#projects-section h2.elementor-heading-title,
+#faq-section h2.elementor-heading-title,
+#contact-section h2.elementor-heading-title,
+#member-services h2.elementor-heading-title,
+#member-about h2.elementor-heading-title,
+#member-education h2.elementor-heading-title,
+#member-hobbies h2.elementor-heading-title,
+#member-skills h2.elementor-heading-title,
+#member-projects h2.elementor-heading-title,
+#member-deliverables h2.elementor-heading-title,
+#member-certifications h2.elementor-heading-title,
+#member-cv-section h2.elementor-heading-title,
+#member-contact h2.elementor-heading-title,
+#member-switcher-section h2.elementor-heading-title {
+    margin-top: 0 !important;
+    margin-bottom: 28px !important;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+/* Subtle accent underline under section headings */
+#member-certifications h2.elementor-heading-title::after,
+#member-deliverables h2.elementor-heading-title::after,
+#member-skills h2.elementor-heading-title::after,
+#member-about h2.elementor-heading-title::after,
+#member-education h2.elementor-heading-title::after,
+#member-projects h2.elementor-heading-title::after,
+#member-services h2.elementor-heading-title::after,
+#team-section h2.elementor-heading-title::after,
+#projects-section h2.elementor-heading-title::after,
+#about-section h2.elementor-heading-title::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1E3A8A, #F97316);
+    margin: 10px auto 0;
+}
+
+/* 3. Click-only Dropdown for Team Members / Switch Member (fixes accidental hover open/close) */
+#masthead .main-header-menu > li.menu-item-has-children > .sub-menu,
+#masthead .main-header-menu > li.menu-item-has-children:hover > .sub-menu,
+#masthead .main-header-menu > li.menu-item-has-children:focus-within > .sub-menu {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(8px) !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+#masthead .main-header-menu > li.menu-item-has-children.tp-dropdown-open > .sub-menu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+}
+
+#masthead .main-header-menu > li.menu-item-has-children > .menu-link {
+    cursor: pointer !important;
+}
+
+#masthead .main-header-menu > li.menu-item-has-children.tp-dropdown-open > .menu-link {
+    color: var(--tp-coral) !important;
+    box-shadow: inset 0 -2px 0 var(--tp-coral) !important;
+}
+
+#masthead .main-header-menu > li.menu-item-has-children.tp-dropdown-open .ast-header-navigation-arrow svg {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+}
+
+/* 4. Fresh Scroll-Reveal Smoothness */
+.tp-section-reveal {
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* 5. Improved Responsive Rules (Mobile & Tablet) */
+@media (max-width: 921px) {
+    #masthead .main-header-bar {
+        border-radius: 22px !important;
+        padding: 10px 16px !important;
+    }
+    .ast-mobile-popup-drawer .sub-menu,
+    #ast-mobile-header .sub-menu {
+        box-shadow: none !important;
+        border: none !important;
+        margin-top: 0 !important;
+    }
+    #masthead .main-header-menu {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    #masthead .main-header-menu > li.menu-item-has-children.tp-dropdown-open > .sub-menu {
+        position: static !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        margin-top: 6px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #services-section, #team-section, #projects-section,
+    #about-section, #faq-section, #contact-section,
+    #member-services, #member-projects, #member-deliverables,
+    #member-cv-section, #member-about, #member-skills,
+    #member-certifications, #member-contact, #member-switcher-section,
+    #member-education, #member-hobbies {
+        padding: 48px 16px !important;
+    }
+    .tp-career-objective-card {
+        padding: 18px 18px !important;
+    }
+    .tp-dual-actions {
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+    .tp-dual-actions a {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+    .tp-social-row {
+        flex-wrap: wrap !important;
+    }
+    img {
+        max-width: 100% !important;
+        height: auto;
+    }
+}
+
+/* Prevent horizontal scroll everywhere */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}
+
+/* 6. Achievements & IoT Showcase Grid (Home Page) */
+#achievements-section {
+    background-color: var(--tp-grey) !important;
+    padding: 76px 20px !important;
+}
+#achievements-section h2.elementor-heading-title::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1E3A8A, #F97316);
+    margin: 10px auto 0;
+}
+#achievements-grid-row > .e-con-inner {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+}
+#achievements-grid-row > .e-con-inner > .e-con {
+    width: 100% !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+#achievements-grid-row > .e-con-inner > .e-con:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 20px 40px -22px rgba(30, 58, 138, 0.35) !important;
+}
+#achievements-grid-row .elementor-widget-image img {
+    width: 100% !important;
+    height: 230px !important;
+    object-fit: cover !important;
+    border-radius: 12px !important;
+}
+@media (max-width: 1024px) {
+    #achievements-grid-row > .e-con-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 600px) {
+    #achievements-grid-row > .e-con-inner {
+        grid-template-columns: 1fr !important;
+    }
+}

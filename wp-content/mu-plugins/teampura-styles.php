@@ -368,7 +368,7 @@ add_action('wp_footer', function () {
                 '#services-section', '#member-services',
                 '#about-section', '#member-about',
                 '#stats-section', '#team-section',
-                '#projects-section', '#member-projects',
+                '#projects-section', '#achievements-section', '#member-projects',
                 '#member-deliverables', '#member-education',
                 '#member-hobbies', '#member-skills',
                 '#member-certifications', '#member-cv-section',
@@ -383,40 +383,47 @@ add_action('wp_footer', function () {
             );
 
             if ('IntersectionObserver' in window) {
-                // Section Observer
+                // Section Observer (re-animates smoothly whenever scrolled back into view)
                 const sectionObs = new IntersectionObserver(function (entries) {
                     entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('tp-section-revealed');
-                            sectionObs.unobserve(entry.target);
+                        } else if (entry.boundingClientRect.top > 0) {
+                            entry.target.classList.remove('tp-section-revealed');
                         }
                     });
-                }, { threshold: 0.04 });
+                }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
 
                 sections.forEach(function (sec) {
                     sec.classList.add('tp-section-reveal');
                     sectionObs.observe(sec);
                 });
 
-                // Card Stagger Observer
+                // Card Stagger Observer (fresh entrance on scroll)
                 const cardObs = new IntersectionObserver(function (entries) {
                     entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('tp-revealed');
-                            cardObs.unobserve(entry.target);
+                        } else if (entry.boundingClientRect.top > 0) {
+                            entry.target.classList.remove('tp-revealed');
                         }
                     });
-                }, { threshold: 0.08 });
+                }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
                 cardTargets.forEach(function (el, idx) {
                     el.classList.add('tp-reveal');
-                    el.style.transitionDelay = ((idx % 4) * 85) + 'ms';
+                    el.style.transitionDelay = ((idx % 4) * 75) + 'ms';
                     cardObs.observe(el);
                 });
             } else {
                 sections.forEach(function (sec) { sec.classList.add('tp-section-revealed'); });
                 cardTargets.forEach(function (el) { el.classList.add('tp-revealed'); });
             }
+
+            // Ensure hero section is immediately visible on load
+            document.querySelectorAll('#hero-section, #member-hero-section').forEach(function (hero) {
+                hero.classList.add('tp-section-revealed');
+            });
 
             // Animated Counters
             document.querySelectorAll('.tp-count-num[data-target]').forEach(function (counter) {
@@ -436,8 +443,60 @@ add_action('wp_footer', function () {
                 }, 28);
             });
 
+            // Click-to-toggle "Team Members" / "Switch Member" dropdown (no accidental hover open/close)
+            initDropdownClick();
+
             // Initialize Typewriter
             initTypewriter();
+        }
+
+        function initDropdownClick() {
+            const dropdownParents = document.querySelectorAll('#masthead .main-header-menu > li.menu-item-has-children');
+            if (!dropdownParents.length) return;
+
+            function closeAll(except) {
+                dropdownParents.forEach(function (li) {
+                    if (li !== except) {
+                        li.classList.remove('tp-dropdown-open', 'focus', 'ast-submenu-expanded');
+                    }
+                });
+            }
+
+            dropdownParents.forEach(function (li) {
+                const trigger = li.querySelector(':scope > a.menu-link');
+                const arrowBtn = li.querySelector(':scope > .ast-menu-toggle');
+                const submenu = li.querySelector(':scope > .sub-menu');
+
+                function toggle(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const willOpen = !li.classList.contains('tp-dropdown-open');
+                    closeAll(li);
+                    li.classList.toggle('tp-dropdown-open', willOpen);
+                    if (trigger) trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                }
+
+                if (trigger) {
+                    trigger.setAttribute('aria-haspopup', 'true');
+                    trigger.setAttribute('aria-expanded', 'false');
+                    trigger.addEventListener('click', toggle);
+                }
+                if (arrowBtn) {
+                    arrowBtn.addEventListener('click', toggle);
+                }
+                if (submenu) {
+                    submenu.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                    });
+                }
+            });
+
+            document.addEventListener('click', function () {
+                closeAll(null);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeAll(null);
+            });
         }
 
         if (document.readyState === 'loading') {
