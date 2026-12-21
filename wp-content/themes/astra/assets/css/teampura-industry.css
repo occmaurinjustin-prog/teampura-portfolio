@@ -2109,11 +2109,12 @@ details.tp-accordion p {
     display: none !important;
 }
 
-/* 2. Refined section spacing after removing redundant pills */
+/* 2. Refined section spacing (NO repetitive tiny underline bars!) */
 #services-section h2.elementor-heading-title,
 #about-section h2.elementor-heading-title,
 #team-section h2.elementor-heading-title,
 #projects-section h2.elementor-heading-title,
+#achievements-section h2.elementor-heading-title,
 #faq-section h2.elementor-heading-title,
 #contact-section h2.elementor-heading-title,
 #member-services h2.elementor-heading-title,
@@ -2128,29 +2129,102 @@ details.tp-accordion p {
 #member-contact h2.elementor-heading-title,
 #member-switcher-section h2.elementor-heading-title {
     margin-top: 0 !important;
-    margin-bottom: 28px !important;
-    position: relative;
-    padding-bottom: 12px;
+    margin-bottom: 14px !important;
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    color: #0F172A !important;
 }
 
-/* Subtle accent underline under section headings */
-#member-certifications h2.elementor-heading-title::after,
-#member-deliverables h2.elementor-heading-title::after,
-#member-skills h2.elementor-heading-title::after,
-#member-about h2.elementor-heading-title::after,
-#member-education h2.elementor-heading-title::after,
-#member-projects h2.elementor-heading-title::after,
-#member-services h2.elementor-heading-title::after,
+/* Remove all repetitive small gradient lines under section headings */
+#services-section h2.elementor-heading-title::after,
+#about-section h2.elementor-heading-title::after,
 #team-section h2.elementor-heading-title::after,
 #projects-section h2.elementor-heading-title::after,
-#about-section h2.elementor-heading-title::after {
-    content: '';
-    display: block;
-    width: 56px;
-    height: 4px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #1E3A8A, #F97316);
-    margin: 10px auto 0;
+#achievements-section h2.elementor-heading-title::after,
+#faq-section h2.elementor-heading-title::after,
+#contact-section h2.elementor-heading-title::after,
+#member-services h2.elementor-heading-title::after,
+#member-about h2.elementor-heading-title::after,
+#member-education h2.elementor-heading-title::after,
+#member-hobbies h2.elementor-heading-title::after,
+#member-skills h2.elementor-heading-title::after,
+#member-projects h2.elementor-heading-title::after,
+#member-deliverables h2.elementor-heading-title::after,
+#member-certifications h2.elementor-heading-title::after,
+#member-cv-section h2.elementor-heading-title::after,
+#member-contact h2.elementor-heading-title::after,
+#member-switcher-section h2.elementor-heading-title::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Rich cohesive section surfaces from top to bottom (matches hero quality!) */
+#services-section,
+#team-section,
+#projects-section,
+#member-services,
+#member-projects,
+#member-deliverables,
+#member-cv-section {
+    background:
+        radial-gradient(circle at 92% 14%, rgba(249, 115, 22, 0.06), transparent 38%),
+        radial-gradient(circle at 6% 86%, rgba(30, 58, 138, 0.05), transparent 40%),
+        #FFFFFF !important;
+    border-top: 1px solid #EEF2F6 !important;
+}
+
+#about-section,
+#achievements-section,
+#faq-section,
+#contact-section,
+#member-about,
+#member-education,
+#member-hobbies,
+#member-skills,
+#member-certifications,
+#member-contact,
+#member-switcher-section {
+    background:
+        radial-gradient(circle at 10% 18%, rgba(30, 58, 138, 0.06), transparent 42%),
+        radial-gradient(circle at 90% 82%, rgba(249, 115, 22, 0.06), transparent 40%),
+        #F3F6FB !important;
+    border-top: 1px solid #E2E8F0 !important;
+}
+
+/* Elevated uniform card polish across all grids (Home + Member pages) */
+#services-grid-row > .e-con-inner > .e-con,
+#team-grid-row > .e-con-inner > .e-con,
+#projects-grid-row > .e-con-inner > .e-con,
+#achievements-grid-row > .e-con-inner > .e-con,
+#member-services-grid > .e-con-inner > .e-con,
+#member-projects-grid > .e-con-inner > .e-con,
+#member-deliverables-grid > .e-con-inner > .e-con,
+#member-education-grid > .e-con-inner > .e-con,
+#member-hobbies-grid > .e-con-inner > .e-con,
+#member-details-row > .e-con-inner > .e-con,
+#member-cv-grid > .e-con-inner > .e-con {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.18) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease !important;
+}
+
+#services-grid-row > .e-con-inner > .e-con:hover,
+#team-grid-row > .e-con-inner > .e-con:hover,
+#projects-grid-row > .e-con-inner > .e-con:hover,
+#achievements-grid-row > .e-con-inner > .e-con:hover,
+#member-services-grid > .e-con-inner > .e-con:hover,
+#member-projects-grid > .e-con-inner > .e-con:hover,
+#member-deliverables-grid > .e-con-inner > .e-con:hover,
+#member-education-grid > .e-con-inner > .e-con:hover,
+#member-hobbies-grid > .e-con-inner > .e-con:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(30, 58, 138, 0.28) !important;
+    box-shadow: 0 22px 42px -18px rgba(30, 58, 138, 0.24) !important;
 }
 
 /* 3. Click-only Dropdown for Team Members / Switch Member (fixes accidental hover open/close) */
@@ -2348,14 +2422,51 @@ details.tp-accordion p {
     }
 }
 
-/* 1. Sticky/Fixed Header Fix (stays pinned on scroll even with overflow-x) */
-#masthead.site-header {
+/* 1. FULL-WIDTH Edge-to-Edge Premium Fixed Header */
+#masthead.site-header,
+#masthead.site-header.tp-header-scrolled {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18) !important;
     z-index: 9999 !important;
+    pointer-events: auto !important;
+}
+#masthead.site-header.tp-header-scrolled {
+    background: rgba(15, 23, 42, 0.97) !important;
+    border-bottom-color: rgba(249, 115, 22, 0.35) !important;
+}
+#masthead .main-header-bar,
+#masthead.site-header.tp-header-scrolled .main-header-bar {
+    max-width: 1240px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 10px 24px !important;
+    min-height: 66px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+#masthead .main-header-menu > .menu-item:last-child > .menu-link {
+    background: linear-gradient(135deg, #F97316, #EA580C) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.32) !important;
+}
+#masthead .main-header-menu > .menu-item:last-child > .menu-link:hover {
+    filter: brightness(1.08) !important;
+    transform: translateY(-1px) !important;
 }
 body.admin-bar #masthead.site-header {
     top: 32px !important;
@@ -2367,12 +2478,17 @@ body.admin-bar #masthead.site-header {
 }
 #page,
 .site-content {
-    padding-top: 88px !important;
+    padding-top: 66px !important;
 }
 @media (max-width: 921px) {
+    #masthead .main-header-bar {
+        padding: 10px 16px !important;
+        min-height: 60px !important;
+        border-radius: 0 !important;
+    }
     #page,
     .site-content {
-        padding-top: 82px !important;
+        padding-top: 60px !important;
     }
 }
 
