@@ -2199,21 +2199,115 @@ details.tp-accordion p {
         border-radius: 22px !important;
         padding: 10px 16px !important;
     }
+    /* Crisp white hamburger / close icon inside the dark blue pill bar */
+    #masthead .menu-toggle,
+    #masthead .main-header-menu-toggle,
+    #masthead .menu-toggle .ahfb-svg-iconset,
+    #masthead .menu-toggle svg {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+    }
+    /* Make mobile dropdown panel clearly visible, clickable, and styled */
+    #masthead .ast-mobile-header-content,
+    #ast-mobile-header .ast-mobile-header-content {
+        pointer-events: auto !important;
+        background: #FFFFFF !important;
+        border-radius: 18px !important;
+        margin-top: 8px !important;
+        padding: 8px 0 14px !important;
+        border: 1px solid #E2E8F0 !important;
+        box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18) !important;
+        overflow: hidden !important;
+    }
+    #masthead .main-header-menu,
+    #ast-mobile-header .main-header-menu {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+    }
+    #masthead .main-header-menu > .menu-item,
+    #ast-mobile-header .main-header-menu > .menu-item {
+        display: block !important;
+        width: 100% !important;
+        border-bottom: 1px solid #F1F5F9 !important;
+    }
+    #masthead .main-header-menu > .menu-item:last-child,
+    #ast-mobile-header .main-header-menu > .menu-item:last-child {
+        border-bottom: none !important;
+    }
+    /* Dark readable text for ALL mobile links (fixes invisible white-on-white!) */
+    #masthead .main-header-menu > .menu-item > .menu-link,
+    #masthead .main-header-menu > .menu-item.current-menu-item > .menu-link,
+    #masthead .main-header-menu > .menu-item.current_page_item > .menu-link,
+    #ast-mobile-header .main-header-menu > .menu-item > .menu-link {
+        color: #0F172A !important;
+        background: transparent !important;
+        padding: 13px 20px !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        box-shadow: none !important;
+    }
+    #masthead .main-header-menu > .menu-item:not(:last-child):hover > .menu-link,
+    #masthead .main-header-menu > .menu-item:not(:last-child).tp-active-nav > .menu-link,
+    #masthead .main-header-menu > .menu-item.tp-dropdown-open > .menu-link {
+        color: #F97316 !important;
+        background: #FFF7ED !important;
+        box-shadow: inset 3px 0 0 #F97316 !important;
+    }
+    /* Mobile submenu arrow */
+    #masthead .ast-menu-toggle,
+    #ast-mobile-header .ast-menu-toggle {
+        color: #1E3A8A !important;
+        right: 12px !important;
+    }
+    /* Clean Contact Us button at bottom of mobile drawer */
+    #masthead .main-header-menu > .menu-item:last-child > .menu-link,
+    #ast-mobile-header .main-header-menu > .menu-item:last-child > .menu-link {
+        margin: 12px 16px 4px !important;
+        width: calc(100% - 32px) !important;
+        justify-content: center !important;
+        background: #1E3A8A !important;
+        color: #FFFFFF !important;
+        border-radius: 9999px !important;
+        padding: 12px 20px !important;
+        text-align: center !important;
+        box-shadow: 0 6px 18px rgba(30, 58, 138, 0.25) !important;
+    }
+    #masthead .main-header-menu > .menu-item:last-child > .menu-link:hover {
+        background: #F97316 !important;
+        color: #FFFFFF !important;
+    }
+    /* Submenu items inside mobile dropdown */
     .ast-mobile-popup-drawer .sub-menu,
     #ast-mobile-header .sub-menu {
         box-shadow: none !important;
         border: none !important;
         margin-top: 0 !important;
-    }
-    #masthead .main-header-menu {
-        flex-direction: column !important;
-        align-items: stretch !important;
+        background: #F8FAFC !important;
+        border-radius: 0 !important;
+        padding: 4px 0 !important;
     }
     #masthead .main-header-menu > li.menu-item-has-children.tp-dropdown-open > .sub-menu {
         position: static !important;
         width: 100% !important;
         box-shadow: none !important;
-        margin-top: 6px !important;
+        margin-top: 0 !important;
+        background: #F8FAFC !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
+    #masthead .main-header-menu .sub-menu .menu-item .menu-link,
+    #ast-mobile-header .main-header-menu .sub-menu .menu-item .menu-link {
+        color: #334155 !important;
+        padding: 11px 20px 11px 34px !important;
+        font-size: 14px !important;
     }
 }
 
